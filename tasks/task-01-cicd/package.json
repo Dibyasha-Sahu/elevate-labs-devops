@@ -1,0 +1,17 @@
+{
+  "name": "task-01-cicd",
+  "version": "1.0.0",
+  "description": "Node.js CI/CD application using GitHub Actions and Docker",
+  "main": "src/app.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
