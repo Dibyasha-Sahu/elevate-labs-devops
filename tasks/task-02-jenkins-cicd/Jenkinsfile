@@ -1,0 +1,70 @@
+
+pipeline {
+    agent any
+
+    tools {
+        nodejs 'NodeJS-22'
+    }
+
+    environment {
+        APP_DIR = 'tasks/task-01-cicd'
+        IMAGE_NAME = 'elevate-labs-task2:latest'
+        CONTAINER_NAME = 'elevate-task2-app'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+                echo 'Repository checkout successful.'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                dir("${APP_DIR}") {
+                    sh 'npm ci'
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                dir("${APP_DIR}") {
+                    sh 'npm test'
+                }
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh "docker build -t ${IMAGE_NAME} ${APP_DIR}"
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    docker rm -f elevate-task2-app || true
+
+                    docker run -d \
+                      --name elevate-task2-app \
+                      --network jenkins \
+                      -p 3001:3001 \
+                      elevate-labs-task2:latest
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI/CD Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'CI/CD Pipeline failed. Check the console output.'
+        }
+    }
+}
