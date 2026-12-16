@@ -1,6 +1,5 @@
-(
-echo .terraform/
-echo *.tfstate
-echo *.tfstate.*
-echo crash.log
-) > tasks\task-03-terraform-iac\.gitignore
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfstate.*
