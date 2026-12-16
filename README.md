@@ -8,7 +8,7 @@ This repository showcases my learning and practical experience throughout the **
 
 Each assignment is organized into a separate directory containing its implementation, configuration files, documentation, and screenshots.
 
-The projects focus on developing practical skills in CI/CD automation, containerization, Jenkins, GitHub Actions, Terraform, and application deployment.
+The projects focus on developing practical skills in CI/CD automation, containerization, Jenkins, GitHub Actions, Terraform, Git workflows, and application deployment.
 
 ## Internship Tasks
 
@@ -17,6 +17,7 @@ The projects focus on developing practical skills in CI/CD automation, container
 | Task 01 | Automate Code Deployment Using CI/CD Pipeline | GitHub Actions, Node.js, Docker | Completed |
 | Task 02 | Create a Simple Jenkins Pipeline for CI/CD | Jenkins, Docker, Node.js | Completed |
 | Task 03 | Infrastructure as Code (IaC) with Terraform | Terraform, Docker, Nginx | Completed |
+| Task 04 | Build a Version-Controlled DevOps Project with Git | Git, GitHub, Markdown | Completed |
 
 ### Task 01 – GitHub Actions CI/CD Pipeline
 
@@ -71,6 +72,25 @@ terraform destroy
 
 [View Task 03 Documentation](tasks/task-03-terraform-iac/README.md)
 
+### Task 04 – Version-Controlled DevOps Project with Git
+
+Managed the DevOps internship repository using Git and GitHub version control practices.
+
+**Key implementations:**
+- Created and managed `main`, `dev`, and feature branches.
+- Created a dedicated feature branch for Task 04.
+- Tracked project changes using meaningful Git commits.
+- Pushed branches to GitHub.
+- Created and merged a Pull Request into the `main` branch.
+- Used `.gitignore` to exclude unnecessary files.
+- Created and pushed an annotated Git version tag.
+
+**Git version tag:** `task-04-v1.0.0`
+
+**Tools:** Git, GitHub, Markdown.
+
+[View Task 04 Documentation](tasks/task-04-git-workflow/README.md)
+
 ## Technologies & Tools
 
 **CI/CD & Automation**
@@ -98,6 +118,9 @@ terraform destroy
 **Version Control**
 - Git
 - GitHub
+- Branching and Pull Requests
+- Git Tags
+- Markdown
 
 ## Repository Structure
 
@@ -127,16 +150,17 @@ elevate-labs-devops/
 │   │   │   └── screenshots/
 │   │   └── README.md
 │   │
-│   └── task-03-terraform-iac/
-│       ├── main.tf
-│       ├── .terraform.lock.hcl
+│   ├── task-03-terraform-iac/
+│   │   ├── main.tf
+│   │   ├── .terraform.lock.hcl
+│   │   ├── .gitignore
+│   │   ├── README.md
+│   │   └── docs/
+│   │       └── screenshots/
+│   │
+│   └── task-04-git-workflow/
 │       ├── README.md
 │       └── docs/
-│           └── screenshots/
-│               ├── 04-docker-container-running.png
-│               ├── 05-nginx-browser.png
-│               ├── 06-terraform-state.png
-│               └── 07-terraform-destroy.png
 │
 ├── .gitignore
 └── README.md
@@ -155,7 +179,10 @@ Through these assignments, I gained practical experience in:
 - Understanding Infrastructure as Code (IaC).
 - Provisioning and managing infrastructure using Terraform.
 - Inspecting Terraform state and managing resource lifecycles.
-- Documenting DevOps implementations and execution results.
+- Creating and managing Git branches.
+- Working with GitHub Pull Requests and merges.
+- Creating Git tags and maintaining version history.
+- Documenting DevOps implementations using Markdown.
 
 ## Author
 
