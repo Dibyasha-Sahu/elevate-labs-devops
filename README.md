@@ -8,7 +8,7 @@ This repository showcases my learning and practical experience throughout the **
 
 Each assignment is organized into a separate directory containing its implementation, configuration files, documentation, and screenshots.
 
-The projects focus on developing practical skills in CI/CD automation, containerization, Jenkins, GitHub Actions, Terraform, Git workflows, and application deployment.
+The projects focus on developing practical skills in CI/CD automation, containerization, Jenkins, GitHub Actions, Terraform, Git workflows, and static website deployment.
 
 ## Internship Tasks
 
@@ -18,6 +18,7 @@ The projects focus on developing practical skills in CI/CD automation, container
 | Task 02 | Create a Simple Jenkins Pipeline for CI/CD | Jenkins, Docker, Node.js | Completed |
 | Task 03 | Infrastructure as Code (IaC) with Terraform | Terraform, Docker, Nginx | Completed |
 | Task 04 | Build a Version-Controlled DevOps Project with Git | Git, GitHub, Markdown | Completed |
+| Task 05 | Host a Static Website with GitHub Pages | HTML, CSS, GitHub Pages | Completed |
 
 ### Task 01 – GitHub Actions CI/CD Pipeline
 
@@ -91,6 +92,24 @@ Managed the DevOps internship repository using Git and GitHub version control pr
 
 [View Task 04 Documentation](tasks/task-04-git-workflow/README.md)
 
+### Task 05 – Host a Static Website with GitHub Pages
+
+Created a responsive personal DevOps portfolio website using HTML and CSS and tested it locally using VS Code Live Server.
+
+**Key implementations:**
+- Created a static website using HTML5 and CSS3.
+- Designed a responsive dark-themed DevOps portfolio.
+- Added About Me, Technical Skills, Projects, and Certifications sections.
+- Added a GitHub profile link.
+- Tested the website locally using Live Server.
+- Prepared the website for deployment using GitHub Pages.
+
+**Tools:** HTML, CSS, Git, GitHub, GitHub Pages, Visual Studio Code.
+
+[View Task 05 Documentation](tasks/task-05-github-pages/README.md)
+
+**Live Website:** Will be added after successful GitHub Pages deployment.
+
 ## Technologies & Tools
 
 **CI/CD & Automation**
@@ -111,8 +130,11 @@ Managed the DevOps internship repository using Git and GitHub version control pr
 **Programming & Runtime**
 - Node.js
 - JavaScript
+- HTML5
+- CSS3
 
-**Web Server**
+**Web Hosting**
+- GitHub Pages
 - Nginx
 
 **Version Control**
@@ -158,9 +180,13 @@ elevate-labs-devops/
 │   │   └── docs/
 │   │       └── screenshots/
 │   │
-│   └── task-04-git-workflow/
-│       ├── README.md
-│       └── docs/
+│   ├── task-04-git-workflow/
+│   │   ├── README.md
+│   │   └── docs/
+│   │
+│   └── task-05-github-pages/
+│       ├── index.html
+│       └── README.md
 │
 ├── .gitignore
 └── README.md
@@ -182,6 +208,8 @@ Through these assignments, I gained practical experience in:
 - Creating and managing Git branches.
 - Working with GitHub Pull Requests and merges.
 - Creating Git tags and maintaining version history.
+- Building responsive static websites using HTML and CSS.
+- Deploying static websites using GitHub Pages.
 - Documenting DevOps implementations using Markdown.
 
 ## Author
