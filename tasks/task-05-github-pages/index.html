@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dibyasha Sahu - Junior DevOps Engineer portfolio showcasing cloud, CI/CD, Docker, Kubernetes and automation projects.">
+    <title>Dibyasha Sahu | Junior DevOps Engineer</title>
+
+    <style>
+        :root {
+            --bg: #080d1b;
+            --surface: #111a2e;
+            --surface-light: #17233b;
+            --text: #f4f7ff;
+            --muted: #a5b1c8;
+            --blue: #60a5fa;
+            --purple: #a78bfa;
+            --border: rgba(148, 163, 184, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 13, 27, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            min-height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--blue), var(--purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 30%, rgba(124, 58, 237, 0.18), transparent 32%),
+                radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.14), transparent 35%);
+        }
+
+        .hero-content {
+            padding: 100px 0;
+            max-width: 780px;
+            animation: appear 0.9s ease both;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 7vw, 5rem);
+            line-height: 1.12;
+            margin-bottom: 18px;
+            letter-spacing: -2px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            color: #cbd5e1;
+            font-size: clamp(1.1rem, 3vw, 1.55rem);
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 23px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            color: #08101f;
+            background: linear-gradient(90deg, var(--blue), var(--purple));
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* Sections */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 35px;
+        }
+
+        .section-title span {
+            color: var(--blue);
+        }
+
+        .about-card,
+        .project-card,
+        .credential-card {
+            background: linear-gradient(145deg, var(--surface), #0d1628);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 28px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .about-card:hover,
+        .project-card:hover,
+        .credential-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(96, 165, 250, 0.55);
+        }
+
+        .about-card p {
+            color: var(--muted);
+        }
+
+        /* Skills */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .skill {
+            padding: 19px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: #dbeafe;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            background: var(--surface-light);
+            transform: translateY(-4px);
+        }
+
+        /* Projects */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project-number {
+            color: var(--purple);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-card h3,
+        .credential-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .project-card p,
+        .credential-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .tag {
+            background: rgba(96, 165, 250, 0.1);
+            color: #93c5fd;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+        }
+
+        /* Credentials */
+
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .credential-card h3 {
+            color: #dbeafe;
+        }
+
+        /* Contact */
+
+        .contact-card {
+            text-align: center;
+            background:
+                radial-gradient(circle at top right, rgba(124,58,237,0.17), transparent 45%),
+                var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 55px 25px;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            margin: 12px auto 25px;
+            max-width: 600px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 800px) {
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-content {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-content {
+                padding: 85px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid,
+            .credentials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#home" class="logo">Dibyasha.dev</a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#credentials">Credentials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <span class="eyebrow">Available for Junior DevOps Opportunities</span>
+
+                <h1>
+                    Hi, I'm <span class="gradient-text">Dibyasha Sahu.</span>
+                </h1>
+
+                <h2>Junior DevOps Engineer</h2>
+
+                <p>
+                    Cloud | CI/CD | Docker | Kubernetes | Automation
+
+                    Passionate about building reliable deployment workflows,
+                    learning cloud technologies, and automating infrastructure.
+                </p>
+
+                <div class="buttons">
+                    <a class="btn btn-primary" href="#projects">Explore My Projects</a>
+
+                    <a class="btn btn-secondary"
+                       href="https://github.com/Dibyasha-Sahu"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit GitHub ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- About -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">About <span>Me</span></h2>
+                <p class="section-subtitle">A little introduction.</p>
+
+                <div class="about-card">
+                    <p>
+                        I'm Dibyasha Sahu, an MCA graduate specializing in
+                        Artificial Intelligence from Parul University.
+                        I'm pursuing my career in DevOps and cloud engineering.
+
+                        I have hands-on project experience with Docker,
+                        Kubernetes, Jenkins, GitHub Actions, Terraform,
+                        and CI/CD workflows.
+
+                        I enjoy learning new technologies, solving technical
+                        problems, and building practical projects that improve
+                        software delivery and deployment.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-title">Technical <span>Skills</span></h2>
+                <p class="section-subtitle">
+                    Technologies and tools I work with and continue to learn.
+                </p>
+
+                <div class="skills-grid">
+                    <div class="skill">Docker</div>
+                    <div class="skill">Kubernetes</div>
+                    <div class="skill">Jenkins</div>
+                    <div class="skill">GitHub Actions</div>
+                    <div class="skill">Terraform</div>
+                    <div class="skill">Ansible</div>
+                    <div class="skill">AWS</div>
+                    <div class="skill">Linux</div>
+                    <div class="skill">Python</div>
+                    <div class="skill">Bash</div>
+                    <div class="skill">Git & GitHub</div>
+                    <div class="skill">CI/CD</div>
+                    <div class="skill">Helm</div>
+                    <div class="skill">ArgoCD</div>
+                    <div class="skill">SonarQube</div>
+                    <div class="skill">Trivy</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title">Featured <span>Projects</span></h2>
+                <p class="section-subtitle">
+                    Practical projects and hands-on development work.
+                </p>
+
+                <div class="projects-grid">
+
+                    <article class="project-card">
+                        <div class="project-number">PROJECT 01</div>
+                        <h3>GitHub Actions DevSecOps Capstone</h3>
+                        <p>
+                            A CI/CD and DevSecOps project using GitHub Actions
+                            to practise automated software delivery and security
+                            integration.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">GitHub Actions</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">DevSecOps</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-number">PROJECT 02</div>
+                        <h3>Kubernetes DevSecOps Pipeline</h3>
+                        <p>
+                            A project focused on containerized application
+                            deployment and DevSecOps pipeline practices
+                            using Kubernetes.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Kubernetes</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">CI/CD</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-number">PROJECT 03</div>
+                        <h3>RAG Internal Documentation Assistant</h3>
+                        <p>
+                            An internal documentation assistant project
+                            using Retrieval-Augmented Generation (RAG).
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">RAG</span>
+                            <span class="tag">AI</span>
+                        </div>
+                        <div class="tags">
+                            <a class="tag"
+                               href="https://github.com/Dibyasha-Sahu/rag-internal-docs-assistant"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                View Repository ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-number">PROJECT 04</div>
+                        <h3>Elevate Labs DevOps Internship</h3>
+                        <p>
+                            Hands-on internship tasks covering GitHub Actions
+                            CI/CD, Jenkins pipelines, Terraform infrastructure
+                            as code, and Git workflows.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Jenkins</span>
+                            <span class="tag">Terraform</span>
+                            <span class="tag">Git</span>
+                            <span class="tag">Docker</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Credentials -->
+        <section id="credentials">
+            <div class="container">
+                <h2 class="section-title">Certifications & <span>Learning</span></h2>
+                <p class="section-subtitle">
+                    Professional learning and technical credentials.
+                </p>
+
+                <div class="credentials-grid">
+
+                    <div class="credential-card">
+                        <h3>IBM DevOps & Software Engineering</h3>
+                        <p>Professional Certificate – Coursera.</p>
+                    </div>
+
+                    <div class="credential-card">
+                        <h3>TrainWithShubham DevOps Engineer Associate</h3>
+                        <p>
+                            Training covering Docker, Kubernetes, Jenkins,
+                            GitHub Actions, Terraform, Ansible, and CI/CD.
+                        </p>
+                    </div>
+
+                    <div class="credential-card">
+                        <h3>AWS Learning Badges</h3>
+                        <p>Solution Architect and Cloud Practitioner badges.</p>
+                    </div>
+
+                    <div class="credential-card">
+                        <h3>Cloud & DevOps Learning</h3>
+                        <p>
+                            AWS DevOps, AI on AWS, and Google Cloud DevOps
+                            Engineer preparation.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-card">
+                    <h2 class="section-title">
+                        Let's <span>Connect</span>
+                    </h2>
+
+                    <p>
+                        Interested in DevOps, cloud technologies,
+                        automation, or opportunities to learn and grow?
+                        Feel free to connect with me.
+                    </p>
+
+                    <div class="buttons" style="justify-content:center;">
+                        <a class="btn btn-primary"
+                           href="https://github.com/Dibyasha-Sahu"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub Profile ↗
+                        </a>
+                    </div>
+
+                    <p style="margin-top:22px;">
+                        LinkedIn: Add your profile link here when ready.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Dibyasha Sahu | Junior DevOps Engineer</p>
+            <p>Built with HTML & CSS | Hosted with GitHub Pages</p>
+        </div>
+    </footer>
+
+</body>
+</html>
